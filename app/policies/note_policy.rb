@@ -1,24 +1,16 @@
+# Access to a note follows the current user's NoteUser role on it:
+# any role can read, updaters and above can edit, owners and the creator
+# can delete the note and manage who it is shared with.
 class NotePolicy < ApplicationPolicy
-  attr_reader :note_user
+  def show? = note_user.present?
+  def update? = note_user&.can_edit? || false
+  def destroy? = note_user&.can_manage? || false
+  def share? = destroy?
 
-  def initialize(user, record)
-    @user = user
-    @record = record
-    @note_user = record.note_user_for(user)
-  end
+  private
+    def note_user
+      return @note_user if defined?(@note_user)
 
-  def show?
-    record
-  end
-
-  def edit?
-    note_user&.updater? || note_user&.owner? || record.creator == user
-  end
-  alias_method :update?, :edit?
-
-  def destroy?
-    note_user.owner? || note_user.creator?
-  end
-  alias_method :invite?, :destroy?
-  alias_method :revoke?, :destroy?
+      @note_user = record.note_user_for(user)
+    end
 end

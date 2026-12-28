@@ -1,19 +1,14 @@
+# JSON endpoint the note form uses to add a tag by name. Returns the existing
+# tag when one with that name already exists.
 class TagsController < ApplicationController
   def create
-    @tag = Tag.new(tag_params)
+    tag = Tag.find_or_initialize_by(name: params.expect(tag: [ :name ])[:name])
+    created = tag.new_record?
 
-    respond_to do |format|
-      if @tag.save
-        format.json { render json: @tag }
-      else
-        format.json { render json: @tag.errors, status: :unprocessable_entity }
-      end
+    if tag.save
+      render json: tag.as_json(only: %i[id name notes_count]), status: created ? :created : :ok
+    else
+      render json: { errors: tag.errors.full_messages }, status: :unprocessable_content
     end
   end
-
-  private
-    # Never trust parameters from the scary internet, only allow the white list through.
-    def tag_params
-      params.require(:tag).permit(:name)
-    end
 end

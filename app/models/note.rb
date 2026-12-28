@@ -1,44 +1,36 @@
 class Note < ApplicationRecord
-  attr_accessor :creator
-
-  # associations
   has_many :note_users, dependent: :destroy
   has_many :users, through: :note_users
-  has_and_belongs_to_many :tags, after_add: :increment_tag_notes_count, after_remove: :decrement_tag_notes_count
+  has_many :note_tags, dependent: :destroy
+  has_many :tags, through: :note_tags
 
-  # callbacks
-  after_create :create_note_user_for_creator
+  # The user creating the note. Set it when building a new note; afterwards
+  # it is read back from the note's "creator" NoteUser.
+  attr_writer :creator
 
-  # validations
-  validates :title, presence: true
-  validates :body, presence: true
+  validates :title, :body, presence: true
+  validates :creator, presence: true, on: :create
 
-  def note_user_for(user)
-    self.note_users.find_by(user: user)
-  end
-
-  def share(user, role)
-    self.note_users.create(user: user, role: role)
-  end
-
-  def revoke(user)
-    self.note_users.find_by(user: user).destroy
-  end
+  after_create :add_creator
 
   def creator
-    @creator ||= self.note_users.find_by(role: :creator).user
+    @creator ||= note_users.creator.first&.user
+  end
+
+  def note_user_for(user)
+    return if user.nil?
+
+    note_users.find_by(user:)
+  end
+
+  # Gives +user+ access to the note with +role+. Returns the NoteUser, which
+  # is not persisted if the role cannot be shared or the user already has access.
+  def share(user, role)
+    note_users.new(user:, role:).tap { |note_user| note_user.save(context: :share) }
   end
 
   private
-    def create_note_user_for_creator
-      self.note_users.create(user: creator, role: :creator)
-    end
-
-    def increment_tag_notes_count(tag)
-      tag.increment!(:notes_count)
-    end
-
-    def decrement_tag_notes_count(tag)
-      tag.decrement!(:notes_count)
+    def add_creator
+      note_users.create!(user: creator, role: :creator)
     end
 end

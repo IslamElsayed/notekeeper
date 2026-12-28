@@ -1,1 +1,5 @@
-<%= react_component("NotesIndex", props: { note_users: @note_users, notice: notice }) %>
+<h1>Notes</h1>
+
+<%= react_component "NotesIndex", notes_index_props(@note_users) %>
+
+<%= link_to "New Note", new_note_path %>

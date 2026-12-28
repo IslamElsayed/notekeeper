@@ -1,7 +1,8 @@
 class Tag < ApplicationRecord
-  # associations
-  has_and_belongs_to_many :notes
+  has_many :note_tags, dependent: :destroy
+  has_many :notes, through: :note_tags
 
-  # validations
+  normalizes :name, with: ->(name) { name.strip }
+
   validates :name, presence: true, uniqueness: true
 end

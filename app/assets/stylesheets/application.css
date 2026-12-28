@@ -1,15 +1,50 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS and SCSS file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS/SCSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+body {
+  font-family: system-ui, sans-serif;
+  margin: 2rem;
+}
+
+form.inline {
+  display: inline;
+}
+
+.notice {
+  color: green;
+}
+
+.alert,
+#error_explanation {
+  color: #b00;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 0 0.25rem;
+  padding: 0;
+}
+
+.tag {
+  background: #eee;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.tag button {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
