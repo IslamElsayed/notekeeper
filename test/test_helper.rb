@@ -1,10 +1,25 @@
-ENV['RAILS_ENV'] ||= 'test'
-require_relative '../config/environment'
-require 'rails/test_help'
+ENV["RAILS_ENV"] ||= "test"
+require_relative "../config/environment"
+require "rails/test_help"
 
-class ActiveSupport::TestCase
-  # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
-  fixtures :all
+module ActiveSupport
+  class TestCase
+    parallelize(workers: :number_of_processors)
 
-  # Add more helper methods to be used by all tests here...
+    fixtures :all
+  end
+end
+
+module ActionDispatch
+  class IntegrationTest
+    include Devise::Test::IntegrationHelpers
+
+    # Props passed to a React component placeholder rendered with
+    # ApplicationHelper#react_component.
+    def react_props(component)
+      element = css_select(%([data-react-component="#{component}"])).first
+      assert element, "expected the page to render the #{component} component"
+      JSON.parse(element["data-props"])
+    end
+  end
 end

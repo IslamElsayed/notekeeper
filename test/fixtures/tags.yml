@@ -1,7 +1,7 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+work:
+  name: work
+  notes_count: 1
 
-one:
-  name: MyString
-
-two:
-  name: MyString
+home:
+  name: home
+  notes_count: 0

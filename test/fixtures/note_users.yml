@@ -1,7 +1,24 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+alice_plan:
+  note: plan
+  user: alice
+  role: creator
 
-one:
-  role: 1
+bob_plan:
+  note: plan
+  user: bob
+  role: updater
 
-two:
-  role: 1
+carol_plan:
+  note: plan
+  user: carol
+  role: reader
+
+erin_plan:
+  note: plan
+  user: erin
+  role: owner
+
+bob_groceries:
+  note: groceries
+  user: bob
+  role: creator

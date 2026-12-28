@@ -1,9 +1,9 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# alice created "plan" and shared it with bob (updater), carol (reader) and
+# erin (owner). bob created "groceries" and kept it to himself. dave has no notes.
+plan:
+  title: Project plan
+  body: Ship the refresh.
 
-one:
-  title: MyString
-  body: MyText
-
-two:
-  title: MyString
-  body: MyText
+groceries:
+  title: Groceries
+  body: Milk, eggs.

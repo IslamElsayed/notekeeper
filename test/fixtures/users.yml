@@ -1,7 +1,20 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+<% password = Devise::Encryptor.digest(User, "kept-notes-2018") %>
+alice:
+  email: alice@example.com
+  encrypted_password: <%= password %>
 
-one:
-  name: MyString
+bob:
+  email: bob@example.com
+  encrypted_password: <%= password %>
 
-two:
-  name: MyString
+carol:
+  email: carol@example.com
+  encrypted_password: <%= password %>
+
+erin:
+  email: erin@example.com
+  encrypted_password: <%= password %>
+
+dave:
+  email: dave@example.com
+  encrypted_password: <%= password %>
